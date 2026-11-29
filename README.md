@@ -19,10 +19,20 @@ log-sentinel/
 │   └── analyzer.cpp        # Stateful ingestion engine and threshold alert logic
 └── data/
     └── sample_access.log   # Sample dataset containing simulated 5xx traffic spikes
+```
 
 ## Compilation and Execution
 
 ```bash
+# 1. Configurazione della build
 cmake -S . -B build
+
+# 2. Compilazione
 cmake --build build
-./build/log-sentinel data/sample_access.log
+
+# 3. Esecuzione con il file di esempio
+./build/log_sentinel data/sample_access.log
+
+# (Opzionale) Specificando finestra temporale (secondi) e soglia errori:
+./build/log_sentinel data/sample_access.log 60 2
+```
